@@ -1,3 +1,6 @@
+
+import 'dart:convert';
+
 // LEMBAR KERJA SISWA - EFD1300 STRING
 //
 // ════════════════════════════════════════════════════════════════════════════
@@ -50,6 +53,7 @@ class Efd1300Exercises {
     bool? isEmpty;
 
     // TULIS KODE DI SINI:
+    isEmpty = productName.isEmpty;
 
     return isEmpty; // ← JANGAN UBAH BARIS INI!
   }
@@ -67,6 +71,7 @@ class Efd1300Exercises {
     bool? isValid;
 
     // TULIS KODE DI SINI:
+    isValid = productName.length >= 2;
 
     return isValid; // ← JANGAN UBAH BARIS INI!
   }
@@ -87,6 +92,7 @@ class Efd1300Exercises {
     String? code;
 
     // TULIS KODE DI SINI:
+    code = number.toString().padLeft(4, '0');
 
     return code; // ← JANGAN UBAH BARIS INI!
   }
@@ -107,6 +113,7 @@ class Efd1300Exercises {
     String? code;
 
     // TULIS KODE DI SINI:
+    code = number.toString().padLeft(5, '0');
 
     return code; // ← JANGAN UBAH BARIS INI!
   }
@@ -127,7 +134,10 @@ class Efd1300Exercises {
     bool? isValid;
 
     // TULIS KODE DI SINI:
-    // HINT: Gunakan RegExp(...).hasMatch(email)
+    final emailRegex = RegExp(
+      r"^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]+$",
+    );
+    isValid = emailRegex.hasMatch(email);
 
     return isValid; // ← JANGAN UBAH BARIS INI!
   }
@@ -145,6 +155,7 @@ class Efd1300Exercises {
     bool? isValid;
 
     // TULIS KODE DI SINI:
+    isValid = input[index] == target;
 
     return isValid; // ← JANGAN UBAH BARIS INI!
   }
@@ -161,6 +172,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
+    output = input.toLowerCase();
 
     return output; // ← JANGAN UBAH BARIS INI!
   }
@@ -177,6 +189,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
+    output = input.toUpperCase();
 
     return output; // ← JANGAN UBAH BARIS INI!
   }
@@ -197,6 +210,7 @@ class Efd1300Exercises {
     List<String>? parts;
 
     // TULIS KODE DI SINI:
+    parts = line.split(sep);
 
     return parts; // ← JANGAN UBAH BARIS INI!
   }
@@ -217,6 +231,7 @@ class Efd1300Exercises {
     List<String>? parts;
 
     // TULIS KODE DI SINI:
+    parts = line.split(',');
 
     return parts; // ← JANGAN UBAH BARIS INI!
   }
@@ -237,6 +252,7 @@ class Efd1300Exercises {
     Map<String, dynamic>? product;
 
     // TULIS KODE DI SINI:
+    product = jsonDecode(jsonStr);
 
     return product; // ← JANGAN UBAH BARIS INI!
   }

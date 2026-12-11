@@ -19,3 +19,4 @@ class Efb100NullSafetyController extends State<Efb100NullSafetyView>
   @override
   Widget build(BuildContext context) => widget.build(context, this);
 }
+
