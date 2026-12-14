@@ -540,10 +540,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-    final cleanInput = input
-      .replaceAll('Rp.', '')
-      .replaceAll('.', '')
-      .trim();
+    final cleanInput = input.replaceAll('Rp.', '').replaceAll('.', '').trim();
 
     final number = double.parse(cleanInput);
 
@@ -618,7 +615,8 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-    output = double.parse(input.replaceAll('Rp. ', '').replaceAll('.', '').replaceAll(',', '.'));
+    output = double.parse(
+        input.replaceAll('Rp. ', '').replaceAll('.', '').replaceAll(',', '.'));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -657,7 +655,8 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-    output = double.parse(input.replaceAll('€', '').replaceAll('.', '').replaceAll(',', '.'));
+    output = double.parse(
+        input.replaceAll('€', '').replaceAll('.', '').replaceAll(',', '.'));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
