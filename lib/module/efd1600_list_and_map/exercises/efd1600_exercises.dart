@@ -89,7 +89,7 @@ class Efd1600Exercises {
     // HINT: Gunakan .reduce() untuk mencari nilai terendah
     // lowest = numbers.reduce((a, b) => a < b ? a : b);
     // atau: lowest = numbers[0]; for (int n in numbers) if (n < lowest!) lowest = n;
-
+    lowest = numbers.reduce((a,b) => a < b ? a:b);
     return lowest == 1; // ← JANGAN UBAH BARIS INI!
   }
 

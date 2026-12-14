@@ -223,7 +223,7 @@ class Efd1200Exercises {
     String? datef;
 
     // TULIS KODE DI SINI:
-    datef = DateFormat('EEEE,d MMM y').format(date);
+    datef = DateFormat('EEEE, d MMM y').format(date);
     return datef; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -323,7 +323,7 @@ class Efd1200Exercises {
     String? month;
 
     // TULIS KODE DI SINI:
-    DateFormat("MMMM").format(date);
+    month = DateFormat("MMMM").format(date);
     return month; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -420,7 +420,7 @@ class Efd1200Exercises {
     bool? isToday;
 
     // TULIS KODE DI SINI:
-    isToday = date == DateTime.now();
+    isToday = date.year == DateTime.now().year && date.month == DateTime.now().month && date.day == DateTime.now().day;
     return isToday; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -600,7 +600,7 @@ class Efd1200Exercises {
     bool? isSameDay;
 
     // TULIS KODE DI SINI:
-    isSameDay = date1 == date2;
+    isSameDay = date1.year == date2.year && date1.month == date2.month && date1.day == date2.day;
     return isSameDay; // ← JANGAN UBAH BARIS INI!
   }
 

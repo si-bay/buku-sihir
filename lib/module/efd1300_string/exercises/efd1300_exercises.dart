@@ -1,5 +1,6 @@
-
 import 'dart:convert';
+
+import 'package:intl/intl.dart';
 
 // LEMBAR KERJA SISWA - EFD1300 STRING
 //
@@ -269,6 +270,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
+    output = input.toUpperCase();
 
     return output; // ← JANGAN UBAH BARIS INI!
   }
@@ -285,7 +287,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.toLowerCase();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -305,7 +307,12 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input
+        .toLowerCase()
+        .split(' ')
+        .map((word) =>
+            word.isEmpty ? word : word[0].toUpperCase() + word.substring(1))
+        .join();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -321,7 +328,7 @@ class Efd1300Exercises {
     int? output;
 
     // TULIS KODE DI SINI:
-
+    output = int.parse(input);
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -337,7 +344,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input);
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -357,7 +364,8 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(
+        input.replaceAll('Rp. ', '').replaceAll('.', '').replaceAll(',', '.'));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -373,7 +381,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.toString();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -389,7 +397,8 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    final formatter = NumberFormat('#, ##0.00', 'id_ID');
+    output = 'Rp ${formatter.format(double.parse(input))}';
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -405,7 +414,7 @@ class Efd1300Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.contains('Hello');
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -425,7 +434,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.replaceAll(',', '');
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -445,7 +454,7 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.replaceAll(', ', ',');
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -461,7 +470,7 @@ class Efd1300Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.contains('world');
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -477,7 +486,7 @@ class Efd1300Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.contains('World');
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -495,7 +504,7 @@ class Efd1300Exercises {
     int? output;
 
     // TULIS KODE DI SINI:
-
+    output = int.parse(input.replaceAll('Rp. ', '').replaceAll('.', ''));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -513,7 +522,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll('Rp. ', '').replaceAll('.', ''));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -531,6 +540,14 @@ class Efd1300Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
+    final cleanInput = input
+      .replaceAll('Rp.', '')
+      .replaceAll('.', '')
+      .trim();
+
+    final number = double.parse(cleanInput);
+
+    output = NumberFormat('#,##0.00', 'en_US').format(number);
 
     return output; // ← JANGAN UBAH BARIS INI!
   }
@@ -563,7 +580,7 @@ class Efd1300Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = RegExp(r'[a-z]').hasMatch(input);
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -581,7 +598,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll(',', ''));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -601,7 +618,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll('Rp. ', '').replaceAll('.', '').replaceAll(',', '.'));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -620,7 +637,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll('USD', '').replaceAll(',', ''));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -640,7 +657,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll('€', '').replaceAll('.', '').replaceAll(',', '.'));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -659,7 +676,7 @@ class Efd1300Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll('¥', '').replaceAll(',', ''));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 }

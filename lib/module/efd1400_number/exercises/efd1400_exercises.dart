@@ -17,6 +17,8 @@
 //
 // ════════════════════════════════════════════════════════════════════════════
 
+import 'dart:math';
+
 /// Class yang berisi jawaban siswa untuk semua exercise
 class Efd1400Exercises {
   // ═══════════════════════════════════════════════════════════════════════════
@@ -68,7 +70,7 @@ class Efd1400Exercises {
     double? number;
 
     // TULIS KODE DI SINI:
-
+    number = input;
     return number; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -85,6 +87,7 @@ class Efd1400Exercises {
     double? number;
 
     // TULIS KODE DI SINI:
+    number = double.tryParse(input) ?? 0.0;
 
     return number; // ← JANGAN UBAH BARIS INI!
   }
@@ -103,7 +106,7 @@ class Efd1400Exercises {
     double price = 100;
 
     // TULIS KODE DI SINI:
-
+    total = qty * price;
     return total; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -119,7 +122,7 @@ class Efd1400Exercises {
     double? total;
 
     // TULIS KODE DI SINI:
-
+    total = 23 / 2;
     return total; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -135,6 +138,7 @@ class Efd1400Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
+    output = price.toStringAsFixed(2);
 
     return output; // ← JANGAN UBAH BARIS INI!
   }
@@ -156,13 +160,14 @@ class Efd1400Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
+    output = id.toString().padLeft(8, "0");
 
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // EXERCISE 9: Format Currency Rupiah (VALIDATED)
-  // ═══════════════════════════════════════════════════════════════════════════
+  // ════════════════════════════════════════════════════════════════════════════
   // INSTRUKSI:
   // - Format angka menjadi format rupiah (Rp10.000)
   //
@@ -176,7 +181,9 @@ class Efd1400Exercises {
     String? formattedInput;
 
     // TULIS KODE DI SINI:
-
+    String inputString = input.toString();
+    String formattedNumber = inputString.replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]}.');
+    formattedInput = 'Rp$formattedNumber';
     return formattedInput; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -196,7 +203,9 @@ class Efd1400Exercises {
     String? formattedInput;
 
     // TULIS KODE DI SINI:
-
+    String inputString = input.toString();
+    String formattedNumber = inputString.replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},');
+    formattedInput = '\$${formattedNumber}';
     return formattedInput; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -216,19 +225,15 @@ class Efd1400Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = number.ceilToDouble();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // EXERCISE 12: Floor (Bulatkan ke Bawah) (VALIDATED)
   // ═══════════════════════════════════════════════════════════════════════════
-  // INSTRUKSI:
-  // - Bulatkan angka ke bawah
-  //
-  // CONTOH:
   // Input:  3.8
-  // Output: 3.0
+  // Output: 3.0  
   //
   // HINT: Gunakan number.floorToDouble()
 
@@ -236,7 +241,7 @@ class Efd1400Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = number.floorToDouble();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -252,23 +257,19 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input % 2 == 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
   // EXERCISE 14: Round to 2 Decimal Places (VALIDATED)
   // ═══════════════════════════════════════════════════════════════════════════
-  // INSTRUKSI:
-  // - Bulatkan ke 2 desimal
-  //
-  // HINT: double.parse(input.toStringAsFixed(2))
 
   static double? exercise14Solution(double input) {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.toStringAsFixed(2));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -284,7 +285,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input % 3 == 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -300,7 +301,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input % 6 == 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -321,7 +322,8 @@ class Efd1400Exercises {
     int? d;
 
     // TULIS KODE DI SINI:
-
+    c = b;
+    d = a;
     if (c == null || d == null) return null;
     return {"c": c, "d": d}; // ← JANGAN UBAH BARIS INI!
   }
@@ -340,7 +342,16 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
+    if (input <= 1 ) {output = false;}
+    else if(input == 2 ) {output = true;}
+    else if (input % 2 == 0){output = false;}
 
+    int batas = sqrt(input).toInt();
+    for (int i = 3; i <= batas; i += 2) {
+    if (input % i == 0) {
+      output = false;
+    }
+  };
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -356,7 +367,7 @@ class Efd1400Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.toStringAsFixed(1));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -372,7 +383,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input % 9 == 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -388,7 +399,7 @@ class Efd1400Exercises {
     int? output;
 
     // TULIS KODE DI SINI:
-
+    output = int.parse(input);
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -404,7 +415,7 @@ class Efd1400Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input);
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -420,7 +431,7 @@ class Efd1400Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.toString();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -436,7 +447,7 @@ class Efd1400Exercises {
     String? output;
 
     // TULIS KODE DI SINI:
-
+    output = input.toString();
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -452,7 +463,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = int.tryParse(input) != null;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -468,7 +479,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.tryParse(input) != null;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -484,7 +495,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = int.tryParse(input) == null;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -500,7 +511,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.tryParse(input) == null;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -516,7 +527,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input < 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -532,7 +543,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input < 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -548,7 +559,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input > 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -564,7 +575,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = input > 0;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -584,7 +595,7 @@ class Efd1400Exercises {
     double? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.parse(input.replaceAll(',', '.'));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -604,7 +615,7 @@ class Efd1400Exercises {
     int? output;
 
     // TULIS KODE DI SINI:
-
+    output = int.parse(input.replaceAll(',', ''));
     return output; // ← JANGAN UBAH BARIS INI!
   }
 
@@ -620,7 +631,7 @@ class Efd1400Exercises {
     bool? output;
 
     // TULIS KODE DI SINI:
-
+    output = double.tryParse(input) != null;
     return output; // ← JANGAN UBAH BARIS INI!
   }
 }
